@@ -167,7 +167,7 @@ export default function DashboardPage() {
 		<div className="space-y-6">
 			{/* Page Header */}
 			<div>
-				<h2 className="text-2xl font-bold tracking-tight">KONTOL</h2>
+				<h2 className="text-2xl font-bold tracking-tight">HALO</h2>
 				<p className="text-muted-foreground">
 					Welcome back! Here&apos;s an overview of your admin panel.
 				</p>
