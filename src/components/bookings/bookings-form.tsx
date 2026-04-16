@@ -37,6 +37,7 @@ export default function BookingsForm({
 }: BookingFormProps) {
   const router = useRouter();
 
+  const today = new Date().toISOString().split("T")[0];
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -148,6 +149,7 @@ export default function BookingsForm({
           <div className="space-y-1">
             <Label htmlFor="bookingDate">Booking Date</Label>
             <Input
+              min={today}
               id="bookingDate"
               name="bookingDate"
               type="date"
@@ -194,13 +196,18 @@ export default function BookingsForm({
           {/* Actions */}
           <div className="flex justify-end gap-3">
             <Button
+              className="cursor-pointer"
               type="button"
               variant="outline"
               onClick={() => router.back()}
             >
               Cancel
             </Button>
-            <Button type="submit" disabled={isSubmitting}>
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              className="cursor-pointer"
+            >
               {isSubmitting ? "Submitting..." : submitLabel}
             </Button>
           </div>

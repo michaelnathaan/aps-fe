@@ -1,16 +1,16 @@
-# Polytron EV Admin Panel
+# Admin Panel
 
-> Admin panel dashboard for Polytron EV management system.
+> Admin panel dashboard for management system.
 
 ## 📋 Project Overview
 
 | Item | Value |
 |------|-------|
-| **Name** | Polytron EV Admin Panel |
+| **Name** | Admin Panel |
 | **Framework** | Next.js 16 (App Router, React 19, Turbopack) |
 | **Language** | TypeScript 5 (Strict Mode) |
 | **Styling** | Tailwind CSS v4 + shadcn/ui |
-| **Theme** | Red primary color (Polytron EV brand) |
+| **Theme** | Red primary color |
 | **Auth** | Keycloak SSO (PKCE) |
 
 ## 🚀 Getting Started
@@ -96,7 +96,7 @@ src/
 │   └── global.d.ts          # Global type declarations
 │
 public/
-├── logo.svg                 # Polytron EV logo (RED)
+├── logo.svg                 # logo
 ├── favicon.ico              # Favicon
 └── silent-check-sso.html    # Keycloak SSO check
 ```
@@ -222,4 +222,4 @@ This project follows **WCAG AA** guidelines.
 
 ## 📄 License
 
-© 2024 Polytron EV. All rights reserved.
+© 2026 Permata Senayan. All rights reserved.

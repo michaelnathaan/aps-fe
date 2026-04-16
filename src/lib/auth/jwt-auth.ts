@@ -19,5 +19,4 @@ export const login = (): void => {
 
 export const logout = (): void => {
     removeToken();
-    window.location.href = "/login";
 };

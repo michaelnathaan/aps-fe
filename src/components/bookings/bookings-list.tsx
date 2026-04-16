@@ -21,6 +21,7 @@ import {
   formatDateTime,
   formatPrice,
   formatTime,
+  getStatusBadgeVariant,
 } from "@/lib/utils/format";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
@@ -72,7 +73,7 @@ export default function BookingsList() {
         }));
       }
 
-      if(bookerName) {
+      if (bookerName) {
         setFilters((prev) => ({
           ...prev,
           userName: bookerName,
@@ -190,19 +191,6 @@ export default function BookingsList() {
     // setCurrentPage(1);
   };
 
-  const getStatusBadgeVariant = (status: BookingStatus) => {
-    switch (status) {
-      case "completed":
-        return "default";
-      case "pending":
-        return "secondary";
-      case "cancelled":
-        return "destructive";
-      default:
-        return "default";
-    }
-  };
-
   const columns: Column<JoinedBooking>[] = [
     { key: "id", label: "Booking ID" },
     { key: "userId", label: "User ID", hidden: true },
@@ -229,9 +217,11 @@ export default function BookingsList() {
       key: "status",
       label: "Status",
       render: (v) => (
-        <Badge variant={getStatusBadgeVariant(v as BookingStatus)}>
-          {(v as string).charAt(0).toUpperCase() + (v as string).slice(1)}
-        </Badge>
+        <div className="flex items-center justify-center">
+          <Badge variant={getStatusBadgeVariant(v as BookingStatus)}>
+            {(v as string).charAt(0).toUpperCase() + (v as string).slice(1)}
+          </Badge>
+        </div>
       ),
     },
     {
@@ -356,7 +346,7 @@ export default function BookingsList() {
         <Button
           variant="outline"
           size="sm"
-          className="border-red-500 text-red-600 hover:bg-[#ED1C24] hover:text-white hover:border-red-600"
+          className="border-red-500 text-red-600 hover:bg-[#ED1C24] hover:text-white hover:border-red-600 cursor-pointer"
           onClick={() => {
             setFilters({
               facilityName: "",
@@ -377,12 +367,12 @@ export default function BookingsList() {
             value={filters.search}
             ref={searchRef}
             placeholder="Search bookings..."
-            className="border-0 focus-visible:ring-0 focus-visible:ring-offset-0 rounded-r-none"
+            className="border-0 focus-visible:ring-0 focus-visible:ring-offset-0 rounded-r-none cursor-pointer"
             onChange={(e) => handleSearchChange(e.target.value)}
           />
           <Button
             variant="outline"
-            className="border-0 border-l rounded-l-none"
+            className="border-0 border-l rounded-l-none cursor-pointer"
             onClick={() => handleSearchChange(searchRef.current?.value || "")}
           >
             Search
@@ -409,7 +399,7 @@ export default function BookingsList() {
             <Button
               variant="destructive"
               size="sm"
-              className="bg-[#ED1C24]"
+              className="bg-[#ED1C24] cursor-pointer"
               onClick={() => handleDelete(booking.id)}
             >
               Delete
@@ -428,7 +418,7 @@ export default function BookingsList() {
 
               <Button
                 size="sm"
-                className={`bg-emerald-600 hover:bg-emerald-700 text-white ${
+                className={`bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer ${
                   booking.status !== "pending" ? "invisible" : ""
                 }`}
                 onClick={() => handleConfirm(booking.id)}

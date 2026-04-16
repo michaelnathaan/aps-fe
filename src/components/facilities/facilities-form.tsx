@@ -270,13 +270,18 @@ export default function FacilitiesForm({
           {/* Actions */}
           <div className="flex justify-end gap-3">
             <Button
+              className="cursor-pointer"
               type="button"
               variant="outline"
               onClick={() => router.back()}
             >
               Cancel
             </Button>
-            <Button type="submit" disabled={isSubmitting}>
+            <Button
+              className="cursor-pointer"
+              type="submit"
+              disabled={isSubmitting}
+            >
               {isSubmitting ? "Submitting..." : submitLabel}
             </Button>
           </div>

@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
 import { useUser } from "../providers/user-provider";
+import { Avatar, AvatarFallback } from "../ui/avatar";
 
 export function PublicHeader() {
   const router = useRouter();
@@ -27,7 +28,7 @@ export function PublicHeader() {
       <div className="flex items-center h-full gap-3">
         <Navigation label="Home" value="/" />
         <Navigation label="Facilities" value="/facilities" />
-        <Navigation label="Bookings" value="/bookings" />
+        {authenticated && <Navigation label="Bookings" value="/bookings" />}
       </div>
       <div className="flex items-center gap-3">
         {profile?.role === "super_admin" || profile?.role === "admin" ? (
@@ -47,9 +48,16 @@ export function PublicHeader() {
         <Separator orientation="vertical" className="mx-2 h-6" />
         {authenticated ? (
           <>
-            <Button variant="ghost" size="icon" aria-label="User profile">
-              <User className="h-5 w-5" aria-hidden="true" />
-            </Button>
+            <Avatar className="h-10 w-10">
+              {/* <AvatarImage src={profile?.avatarUrl} /> */}
+              <AvatarFallback>
+                {profile?.fullName
+                  ?.split(" ")
+                  .map((n) => n[0])
+                  .join("")
+                  .slice(0, 2)}
+              </AvatarFallback>
+            </Avatar>
             <Button
               variant="ghost"
               size="icon"
@@ -60,19 +68,26 @@ export function PublicHeader() {
             </Button>
           </>
         ) : (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost">Login</Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={() => router.push("/login")}>
-                Login
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => router.push("/register")}>
-                Register
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => router.push("/login")}
+          >
+            Login
+          </Button>
+          // <DropdownMenu>
+          //   <DropdownMenuTrigger asChild>
+          //     <Button variant="ghost">Login</Button>
+          //   </DropdownMenuTrigger>
+          //   <DropdownMenuContent align="end">
+          //     <DropdownMenuItem onClick={() => router.push("/login")}>
+          //       Login
+          //     </DropdownMenuItem>
+          //     <DropdownMenuItem onClick={() => router.push("/register")}>
+          //       Register
+          //     </DropdownMenuItem>
+          //   </DropdownMenuContent>
+          // </DropdownMenu>
         )}
       </div>
     </header>

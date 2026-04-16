@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DataTable, Column } from "@/components/ui/data-table";
 import { Button } from "@/components/ui/button";
-import { deleteUser, getUsers } from "@/lib/api/users";
+import { deleteUser } from "@/lib/api/users";
 import { User, ListParams } from "@/lib/types";
 import { cleanParams, formatDateTime, formatRole } from "@/lib/utils/format";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -18,11 +18,12 @@ import {
 } from "../ui/select";
 import { Verified } from "lucide-react";
 import { logger } from "@/lib/utils/logger";
+import { useAuth } from "@/lib/auth/jwt-auth-provider";
 
 export default function UsersList() {
   const router = useRouter();
   const params = useSearchParams();
-
+  const { user: authUser } = useAuth();
   const { users, reload, loading } = useUsers();
   const searchRef = useRef<HTMLInputElement>(null);
   const [filters, setFilters] = useState({
@@ -157,7 +158,7 @@ export default function UsersList() {
         <Button
           variant="outline"
           size="sm"
-          className="border-red-500 text-red-600 hover:bg-[#ED1C24] hover:text-white hover:border-red-600"
+          className="border-red-500 text-red-600 hover:bg-[#ED1C24] hover:text-white hover:border-red-600 cursor-pointer"
           onClick={() =>
             setFilters({
               role: "",
@@ -174,12 +175,12 @@ export default function UsersList() {
             value={filters.search}
             ref={searchRef}
             placeholder="Search users..."
-            className="border-0 focus-visible:ring-0 focus-visible:ring-offset-0 rounded-r-none"
+            className="border-0 focus-visible:ring-0 focus-visible:ring-offset-0 rounded-r-none cursor-pointer"
             onChange={(e) => handleSearchChange(e.target.value)}
           />
           <Button
             variant="outline"
-            className="border-0 border-l rounded-l-none"
+            className="border-0 border-l rounded-l-none cursor-pointer"
             onClick={() => handleSearchChange(searchRef.current?.value || "")}
           >
             Search
@@ -193,27 +194,35 @@ export default function UsersList() {
         actions={(user) => (
           <>
             <Button
+              className="cursor-pointer"
               variant="default"
               size="sm"
               onClick={() => router.push(`/dashboard/users/${user.id}`)}
             >
               View
             </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => router.push(`/dashboard/users/${user.id}/edit`)}
-            >
-              Edit
-            </Button>
-            <Button
-              variant="destructive"
-              size="sm"
-              className="bg-[#ED1C24]"
-              onClick={() => handleDelete(user.id)}
-            >
-              Delete
-            </Button>
+            {authUser?.role === "super_admin" && (
+              <>
+                <Button
+                  className="cursor-pointer"
+                  variant="outline"
+                  size="sm"
+                  onClick={() =>
+                    router.push(`/dashboard/users/${user.id}/edit`)
+                  }
+                >
+                  Edit
+                </Button>
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  className="bg-[#ED1C24] cursor-pointer"
+                  onClick={() => handleDelete(user.id)}
+                >
+                  Delete
+                </Button>
+              </>
+            )}
           </>
         )}
       />

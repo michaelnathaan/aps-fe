@@ -9,7 +9,13 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { useFacilities } from "../providers/facilities-provider";
 import { FilterPanel } from "../ui/filter-panel";
 import { Input } from "../ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../ui/select";
 
 export default function FacilitiesList() {
   const router = useRouter();
@@ -149,7 +155,7 @@ export default function FacilitiesList() {
         <Button
           variant="outline"
           size="sm"
-          className="border-red-500 text-red-600 hover:bg-[#ED1C24] hover:text-white hover:border-red-600"
+          className="border-red-500 text-red-600 hover:bg-[#ED1C24] hover:text-white hover:border-red-600 cursor-pointer"
           onClick={() => {
             setFilters((prev) => ({
               ...prev,
@@ -170,7 +176,7 @@ export default function FacilitiesList() {
           />
           <Button
             variant="outline"
-            className="border-0 border-l rounded-l-none"
+            className="border-0 border-l rounded-l-none cursor-pointer"
             onClick={() => handleSearchChange(searchRef.current?.value || "")}
           >
             Search
@@ -185,6 +191,7 @@ export default function FacilitiesList() {
         actions={(facility) => (
           <>
             <Button
+              className="cursor-pointer"
               variant="default"
               size="sm"
               onClick={() =>
@@ -194,6 +201,7 @@ export default function FacilitiesList() {
               View
             </Button>
             <Button
+              className="cursor-pointer"
               variant="outline"
               size="sm"
               onClick={() =>
@@ -205,7 +213,7 @@ export default function FacilitiesList() {
             <Button
               variant="destructive"
               size="sm"
-              className="bg-[#ED1C24]"
+              className="bg-[#ED1C24] cursor-pointer"
               onClick={() => handleDelete(facility.id)}
             >
               Delete

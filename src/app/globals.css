@@ -66,7 +66,7 @@
   --popover: oklch(0.99 0.003 90);
   --popover-foreground: oklch(0.25 0.01 260);
 
-  /* Primary - Blue (Polytron EV Brand) */
+  /* Primary - Blue */
   --primary: oklch(53% 0.23 248);
   --primary-foreground: oklch(0.98 0 0);
 

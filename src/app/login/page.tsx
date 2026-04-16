@@ -17,7 +17,8 @@ import apiClient from "@/lib/api/api-client";
 import { logger } from "@/lib/utils/logger";
 
 export default function LoginPage() {
-  const { setAuth, authenticated } = useAuth();
+  const { authenticated, user, setSession, setTimeLeft } = useAuth();
+  const { setAuth, session} = useAuth();
   const router = useRouter();
 
   const [phoneNumber, setPhoneNumber] = useState("");
@@ -26,7 +27,12 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (authenticated) {
-      router.push("/dashboard");
+      logger.log("Use effect user:", user);
+      if (user?.role === "admin" || user?.role === "super_admin") {
+        router.push("/dashboard");
+      } else {
+        router.push("/");
+      }
     }
   }, [authenticated, router]);
 
@@ -35,12 +41,22 @@ export default function LoginPage() {
     setError(null);
     setIsSubmitting(true);
     try {
-      const res = await apiClient.post<{ token: string }>("/api/auth/login", {
-        phoneNumber,
-      });
-    //   logger.log("[login] full response:", res);
-      setAuth(res.token);
-      router.push("/dashboard");
+      const res = await apiClient.post<{ sessionId: string, expires: number }>(
+        "/api/auth/login",
+        {
+          phoneNumber,
+        },
+      );
+      // logger.log("[login] full response:", res);
+
+      logger.log("[login] sessionId:", res.sessionId);
+      logger.log("[login] expires:", res.expires);
+      setSession(res.sessionId);
+      setTimeLeft(Math.floor((res.expires - Date.now()) / 1000))
+      // setAuth(res.token);
+
+      // logger.log("Login user:", user);
+      router.push("/otp");
     } catch (err: any) {
       logger.log("login error:", err);
       setError(

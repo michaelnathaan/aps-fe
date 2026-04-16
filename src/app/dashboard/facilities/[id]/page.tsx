@@ -145,29 +145,33 @@ export default function DashboardFacilitiesDetailPage() {
 
         <Card className="py-5 gap-3">
           <CardHeader className="flex flex-row items-center gap-2 space-y-0">
-            <Clock className="h-4 w-4 text-primary" />
             <CardTitle className="text-sm font-medium text-muted-foreground">
               Open Time
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-xl font-semibold">
-              {formatTime(facility.openTime)}
-            </p>
+            <div className="flex items-center gap-2">
+              <Clock className="h-4 w-4 text-primary" />
+              <p className="text-xl font-semibold">
+                {formatTime(facility.openTime)}
+              </p>
+            </div>
           </CardContent>
         </Card>
 
         <Card className="py-5  gap-3">
           <CardHeader className="flex flex-row items-center gap-2 space-y-0">
-            <Clock className="h-4 w-4 text-primary" />
             <CardTitle className="text-sm font-medium text-muted-foreground">
               Close Time
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-xl font-semibold">
-              {formatTime(facility.closeTime)}
-            </p>
+            <div className="flex items-center gap-2">
+              <Clock className="h-4 w-4 text-primary" />
+              <p className="text-xl font-semibold">
+                {formatTime(facility.closeTime)}
+              </p>
+            </div>
           </CardContent>
         </Card>
       </div>

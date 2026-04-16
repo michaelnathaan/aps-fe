@@ -15,10 +15,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { useAuth } from "@/lib/auth/jwt-auth-provider";
 
 export default function UserDetailPage() {
   const { id } = useParams();
   const router = useRouter();
+  const { user: authUser } = useAuth();
   const { users, reload } = useUsers();
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -79,10 +81,12 @@ export default function UserDetailPage() {
           >
             View Bookings
           </Button>
-          <Button onClick={() => router.push(`/dashboard/users/${id}/edit`)}>
-            <Pencil className="mr-2 h-4 w-4" />
-            Edit
-          </Button>
+          {authUser?.role === "super_admin" && (
+            <Button onClick={() => router.push(`/dashboard/users/${id}/edit`)}>
+              <Pencil className="mr-2 h-4 w-4" />
+              Edit
+            </Button>
+          )}
         </div>
       </div>
 

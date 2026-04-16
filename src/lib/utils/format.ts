@@ -1,3 +1,5 @@
+import { BookingStatus } from "../types";
+
 export function formatDate(dateString: string): string {
     return new Date(dateString).toLocaleDateString("en-GB", {
         day: "numeric",
@@ -74,10 +76,23 @@ export function formatTimeAgo(date: Date | string | number): string {
 }
 
 export function formatRole(role: string): string {
-  return role
-    .replace(/_/g, " ")
-    .replace(/\b\w/g, (char) => char.toUpperCase());
+    return role
+        .replace(/_/g, " ")
+        .replace(/\b\w/g, (char) => char.toUpperCase());
 }
+
+export const getStatusBadgeVariant = (status: BookingStatus) => {
+    switch (status) {
+        case "completed":
+            return "default";
+        case "pending":
+            return "secondary";
+        case "cancelled":
+            return "destructive";
+        default:
+            return "default";
+    }
+};
 
 export function cleanParams(params?: Record<string, any>) {
     if (!params) return undefined;
