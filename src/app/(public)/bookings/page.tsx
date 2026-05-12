@@ -21,6 +21,9 @@ export default function BookingsPage() {
   const { bookings } = useBookings();
   const router = useRouter();
 
+  logger.log("User:", user);
+  logger.log("User:", bookings);
+
   const joinedBookings = useMemo(() => {
     return bookings
       .filter((b) => b.userId === user?.id)
