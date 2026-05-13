@@ -1,6 +1,6 @@
-# Polytron EV Admin Panel
+# Admin Panel
 
-Template NextJS Admin Panel dengan teknologi terbaru untuk Polytron EV brand.
+Template NextJS Admin Panel dengan teknologi terbaru.
 
 ## Tech Stack
 
@@ -13,7 +13,7 @@ Template NextJS Admin Panel dengan teknologi terbaru untuk Polytron EV brand.
 
 ## Features
 
-- 🎨 RED primary color theme (Polytron EV Brand)
+- 🎨 RED primary color theme
 - 🌓 Light/Dark mode support
 - 🔐 Keycloak SSO authentication
 - 📱 Responsive sidebar layout

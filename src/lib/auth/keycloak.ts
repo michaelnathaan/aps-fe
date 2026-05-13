@@ -19,12 +19,18 @@ export const keycloak =
 		? new Keycloak(keycloakConfig)
 		: null;
 
+// export const initOptions = {
+// 	onLoad: "check-sso" as const,
+// 	silentCheckSsoRedirectUri:
+// 		typeof window !== "undefined"
+// 			? `${window.location.origin}/silent-check-sso.html`
+// 			: undefined,
+// 	pkceMethod: "S256" as const,
+// 	checkLoginIframe: false,
+// };
+
 export const initOptions = {
 	onLoad: "check-sso" as const,
-	silentCheckSsoRedirectUri:
-		typeof window !== "undefined"
-			? `${window.location.origin}/silent-check-sso.html`
-			: undefined,
 	pkceMethod: "S256" as const,
 	checkLoginIframe: false,
 };

@@ -1,4 +1,4 @@
-// Global type declarations for Polytron EV Admin Panel
+// Global type declarations for Admin Panel
 
 // CSS module declarations
 declare module "*.css" {

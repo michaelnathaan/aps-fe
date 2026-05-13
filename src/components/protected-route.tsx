@@ -2,14 +2,18 @@
 
 import { useEffect, type ReactNode } from "react";
 
-import { useKeycloak } from "@/lib/auth/keycloak-provider";
+// import { useKeycloak } from "@/lib/auth/keycloak-provider";
+
+import { useAuth } from "@/lib/auth/jwt-auth-provider";
+
 
 interface ProtectedRouteProps {
 	children: ReactNode;
 }
 
 export function ProtectedRoute({ children }: ProtectedRouteProps) {
-	const { initialized, authenticated, login } = useKeycloak();
+	// const { initialized, authenticated, login } = useKeycloak();
+	const { initialized, authenticated, login } = useAuth();
 
 	useEffect(() => {
 		if (initialized && !authenticated) {
