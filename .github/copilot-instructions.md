@@ -1,6 +1,6 @@
-# Polytron EV Admin Panel - Copilot Instructions
+# Admin Panel - Copilot Instructions
 
-> **Template Scaffold untuk Admin Panel Polytron EV**  
+> **Template Scaffold untuk Admin Panel**  
 > Panduan ini berlaku untuk semua project admin panel dengan tech stack yang sama.  
 > REST API endpoints akan berbeda tiap project, tapi struktur dan flow frontend tetap konsisten.
 

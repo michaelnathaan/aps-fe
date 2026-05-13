@@ -13,6 +13,7 @@ export function ThemeToggle() {
 			variant="ghost"
 			size="icon"
 			onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+			suppressHydrationWarning
 			aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
 		>
 			<Sun

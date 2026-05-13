@@ -1,4 +1,5 @@
-import { getToken, refreshToken } from "@/lib/auth/keycloak";
+// import { getToken, refreshToken, login } from "@/lib/auth/keycloak";
+import { getToken, login } from "@/lib/auth/jwt-auth";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "";
 
@@ -24,21 +25,21 @@ class ApiClient {
 
 		if (!token) {
 			// Try to refresh the token
-			const refreshed = await refreshToken();
-			if (!refreshed) {
-				throw new Error("Authentication required");
-			}
+			// const refreshed = await refreshToken();
+			// if (!refreshed) {
+			// 	throw new Error("Authentication required");
+			// }
 		}
 
 		const currentToken = getToken();
 		return currentToken
 			? {
-					Authorization: `Bearer ${currentToken}`,
-					"Content-Type": "application/json",
-				}
+				Authorization: `Bearer ${currentToken}`,
+				"Content-Type": "application/json",
+			}
 			: {
-					"Content-Type": "application/json",
-				};
+				"Content-Type": "application/json",
+			};
 	}
 
 	private buildUrl(endpoint: string, params?: Record<string, string>): string {
@@ -79,6 +80,8 @@ class ApiClient {
 	}
 
 	async get<T>(endpoint: string, options?: RequestOptions): Promise<T> {
+		// logger.log("GET options:", options);
+		// logger.log("GET params:", options?.params);
 		const headers = await this.getAuthHeaders();
 		const url = this.buildUrl(endpoint, options?.params);
 
@@ -98,13 +101,22 @@ class ApiClient {
 	): Promise<T> {
 		const headers = await this.getAuthHeaders();
 		const url = this.buildUrl(endpoint, options?.params);
-
+		const isFormData = data instanceof FormData;
+		if (isFormData) {
+			delete (headers as Record<string, string>)["Content-Type"];
+		}
 		const response = await fetch(url, {
 			method: "POST",
 			headers,
-			body: data ? JSON.stringify(data) : undefined,
+			body: isFormData ? data : data ? JSON.stringify(data) : undefined,
 			...options,
 		});
+
+		// auto-redirect to login if token expired
+		// if (response.status === 401) {
+		// 	login(); // from your keycloak.ts
+		// 	return Promise.reject("Session expired, redirecting to login...");
+		// }
 
 		return this.handleResponse<T>(response);
 	}
@@ -134,13 +146,21 @@ class ApiClient {
 	): Promise<T> {
 		const headers = await this.getAuthHeaders();
 		const url = this.buildUrl(endpoint, options?.params);
-
+		const isFormData = data instanceof FormData;
+		if (isFormData) {
+			delete (headers as Record<string, string>)["Content-Type"];
+		}
 		const response = await fetch(url, {
 			method: "PATCH",
 			headers,
-			body: data ? JSON.stringify(data) : undefined,
+			body: isFormData ? data : data ? JSON.stringify(data) : undefined,
 			...options,
 		});
+
+		// if (response.status === 401) {
+		// 	login(); // from your keycloak.ts
+		// 	return Promise.reject("Session expired, redirecting to login...");
+		// }
 
 		return this.handleResponse<T>(response);
 	}
