@@ -46,7 +46,6 @@ export function Header() {
     <header
       className={cn(
         "sticky top-0 z-40 flex h-16 items-center justify-between border-b bg-background px-4 transition-all duration-300 lg:px-6",
-        isCollapsed ? "lg:ml-16" : "lg:ml-64",
       )}
     >
       <div className="flex items-center gap-3">
