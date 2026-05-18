@@ -102,6 +102,7 @@ export interface FacilityFormData {
 	openTime: string;
 	closeTime: string;
 	isActive: boolean;
+	image?: File | null;
 }
 
 export interface BookingsFormData {

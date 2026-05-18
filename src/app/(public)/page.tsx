@@ -18,7 +18,7 @@ import { motion } from "framer-motion";
 import { useFacilities } from "@/components/providers/facilities-provider";
 
 export default function LandingPage() {
-  const { initialized, authenticated} = useAuth();
+  const { initialized, authenticated } = useAuth();
   const router = useRouter();
   const { facilities } = useFacilities();
 
@@ -64,19 +64,37 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-background text-foreground">
       {/* Hero */}
-      <section className="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-10 items-center">
+      <section className="max-w-6xl px-6 py-20 grid md:grid-cols-2 gap-10 items-center">
+        <motion.div
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5 }}
+          className="w-full"
+        >
+          <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-lg">
+            <img
+              src="/assets/psny.jpeg"
+              alt="Permata Senayan Apartment"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </motion.div>
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
           <h1 className="text-4xl md:text-5xl font-bold leading-tight">
-            Book Apartment Facilities
-            <span className="block text-muted-foreground">Fast & Simple</span>
+            PERMATA SENAYAN APARTMENT
+            <span className="block text-muted-foreground">
+              Reserve. Relax. Repeat.{/* smart. luxury. freedom */}
+            </span>
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            Reserve gym, meeting room, swimming pool, and more. No calls, no
-            hassle — just book instantly.
+            From gym sessions to meeting rooms and swimming pools — reserve what
+            you need, when you need it. No calls, no delays, fully digital
+            booking.
           </p>
           <div className="mt-6 flex gap-3">
             <Button
@@ -101,7 +119,7 @@ export default function LandingPage() {
           </div>
         </motion.div>
 
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
@@ -121,11 +139,97 @@ export default function LandingPage() {
               </CardContent>
             </Card>
           ))}
-        </motion.div>
+        </motion.div> */}
       </section>
 
+      <section>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-col gap-4"
+        >
+          {/* V1 */}
+          {facilities.map((f) => (
+            <Card
+              key={f.id}
+              className="rounded-2xl shadow-sm cursor-pointer hover:shadow-lg hover:bg-muted/50 transition-shadow py-0"
+              onClick={() => router.push(`/facilities/${f.id}`)}
+            >
+              <CardContent className="flex items-center justify-between pl-0 pr-6">
+                <div className="flex items-center gap-4">
+                  <div className="w-120 h-80 flex-shrink-0 rounded-lg overflow-hidden bg-muted">
+                    <img
+                      crossOrigin="anonymous"
+                      src={`${process.env.NEXT_PUBLIC_API_BASE_URL}/uploads/facilities/${f.id}.webp`}
+                      alt={f.name}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+
+                  <div>
+                    <div className="text-xl font-semibold">{f.name}</div>
+                    <div className="text-sm text-slate-500 mt-1">
+                      Available for booking
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation(); // important
+                    router.push(`/facilities/${f.id}`);
+                  }}
+                  className="px-4 py-2 rounded-lg bg-primary text-white hover:opacity-90 transition cursor-pointer"
+                >
+                  Check Availability
+                </button>
+              </CardContent>
+            </Card>
+          ))}
+
+          {/* V2 */}
+          {/* {facilities.map((f) => (
+            <Card
+              key={f.id}
+              className="py-0 rounded-2xl shadow-sm cursor-pointer hover:shadow-lg hover:bg-muted/50 transition-shadow overflow-hidden"
+              onClick={() => router.push(`/facilities/${f.id}`)}
+            >
+              <CardContent className="p-0 flex flex-col">
+                <div className="w-full h-48 bg-muted overflow-hidden">
+                  <img
+                    crossOrigin="anonymous"
+                    src={`${process.env.NEXT_PUBLIC_API_BASE_URL}/uploads/facilities/${f.id}.webp`}
+                    alt={f.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                <div className="p-4 flex flex-col gap-2">
+
+                  <div className="text-lg text-center font-semibold">{f.name}</div>
+
+                  <div className="text-sm text-center text-slate-500">
+                    Available for booking
+                  </div>
+                  
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      router.push(`/facilities/${f.id}`);
+                    }}
+                    className="mt-3 px-4 py-2 rounded-lg bg-primary text-white hover:opacity-90 transition"
+                  >
+                    Check Availability
+                  </button>
+                </div>
+              </CardContent>
+            </Card>
+          ))} */}
+        </motion.div>
+      </section>
       {/* Features */}
-      <section className="bg-muted/40 py-16">
+      {/* <section className="bg-muted/40 py-16">
         <div className="max-w-6xl mx-auto px-6">
           <h2 className="text-3xl font-bold text-center mb-10">
             Everything You Need
@@ -160,10 +264,10 @@ export default function LandingPage() {
             </Card>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* CTA */}
-      <section className="py-20">
+      {/* <section className="py-20">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 className="text-3xl font-bold">Start Booking Today</h2>
           <p className="text-muted-foreground mt-3">
@@ -176,7 +280,7 @@ export default function LandingPage() {
             Browse Facilities
           </Button>
         </div>
-      </section>
+      </section> */}
     </div>
   );
 }

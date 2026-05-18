@@ -8,7 +8,7 @@ import { FacilityFormData } from "@/lib/types";
 export default function FacilityCreatePage() {
   const router = useRouter();
 
-  async function handleSubmit(form: FacilityFormData) {
+  async function handleSubmit(form: FormData) {
     await createFacility(form);
     router.push("/dashboard/facilities");
   }
