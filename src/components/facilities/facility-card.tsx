@@ -89,6 +89,8 @@ export default function FacilityCard({
             opacity-100
 
             md:opacity-0 md:group-hover:opacity-100
+
+            cursor-pointer
           "
         >
           Check Availability
