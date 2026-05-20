@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { getFacilityById, updateFacility } from "@/lib/api/facilities";
 import FacilitiesForm from "@/components/facilities/facilities-form";
-import type { Facility, FacilityFormData } from "@/lib/types";
+import type { Facility } from "@/lib/types";
 
 export default function FacilityEditPage() {
   const router = useRouter();
@@ -29,7 +29,7 @@ export default function FacilityEditPage() {
     fetch();
   }, [id]);
 
-  async function handleSubmit(form: FacilityFormData) {
+  async function handleSubmit(form: FormData) {
     // if (removeImage) {
     //   form.append("removeImage", "true");
     // }
