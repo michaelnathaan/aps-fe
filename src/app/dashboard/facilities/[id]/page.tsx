@@ -79,16 +79,14 @@ export default function DashboardFacilitiesDetailPage() {
       </div>
 
       {/* Image */}
-      {/* {facility.imagePath && (
-        <div className="overflow-hidden rounded-lg border">
-          <img
-            crossOrigin="anonymous"
-            src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${facility.imagePath}`}
-            alt={facility.name}
-            className="h-64 w-full object-contain"
-          />
-        </div>
-      )} */}
+      <div className="overflow-hidden rounded-lg border">
+        <img
+          crossOrigin="anonymous"
+          src={`${process.env.NEXT_PUBLIC_API_BASE_URL}/uploads/facilities/${facility.id}.webp`}
+          alt={facility.name}
+          className="h-64 w-full object-contain"
+        />
+      </div>
 
       {/* Details */}
       {/* <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

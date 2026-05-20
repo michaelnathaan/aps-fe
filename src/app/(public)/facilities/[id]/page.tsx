@@ -54,13 +54,10 @@ export default function FacilityDetailPage() {
       <div className="w-full overflow-hidden rounded-xl">
         <img
           crossOrigin="anonymous"
-          src={
-            facility.imagePath
-              ? `${process.env.NEXT_PUBLIC_API_BASE_URL}${facility.imagePath}`
-              : `https://placehold.co/800x400?text=${facility.name}`
+          src={`${process.env.NEXT_PUBLIC_API_BASE_URL}/uploads/facilities/${facility.id}.webp`
           }
           alt={facility.name}
-          className="w-full h-[300px] object-cover"
+          className="w-full h-[300px] object-contain"
         />
       </div>
 

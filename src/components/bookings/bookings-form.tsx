@@ -116,7 +116,7 @@ export default function BookingsForm({
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-6 pt-6">
           {/* User ID */}
-          <div className="space-y-1">
+          <div className="space-y-1 flex flex-col gap-1">
             <Label htmlFor="userId">User ID</Label>
             <Input
               id="userId"
@@ -131,7 +131,7 @@ export default function BookingsForm({
           </div>
 
           {/* Facility ID */}
-          <div className="space-y-1">
+          <div className="space-y-1 flex flex-col gap-1">
             <Label htmlFor="facilityId">Facility ID</Label>
             <Input
               id="facilityId"
@@ -146,7 +146,7 @@ export default function BookingsForm({
           </div>
 
           {/* Booking Date */}
-          <div className="space-y-1">
+          <div className="space-y-1 flex flex-col gap-1">
             <Label htmlFor="bookingDate">Booking Date</Label>
             <Input
               min={today}
@@ -162,7 +162,7 @@ export default function BookingsForm({
 
           {/* Start & End Time */}
           <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-1">
+            <div className="space-y-1 flex flex-col gap-1">
               <Label htmlFor="startTime">Start Time</Label>
               <Input
                 id="startTime"
@@ -175,7 +175,7 @@ export default function BookingsForm({
               )}
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-1 flex flex-col gap-1">
               <Label htmlFor="endTime">End Time</Label>
               <Input
                 id="endTime"
