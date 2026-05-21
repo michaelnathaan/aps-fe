@@ -247,7 +247,7 @@ export default function LandingPage() {
           </div>
 
           {/* GRID */}
-          <div className="max-w-6xl mx-auto mt-12 flex md:grid md:grid-cols-2 gap-4 md:gap-6 overflow-x-auto md:overflow-visible no-scrollbar pl-4 pr-4 md:px-0">
+          <div className="max-w-6xl mx-auto md:mx-32 mt-12 flex md:grid md:grid-cols-2 gap-4 md:gap-6 overflow-x-auto md:overflow-visible no-scrollbar pl-4 pr-4 md:px-0">
             {loading
               ? Array.from({ length: 6 }).map((_, i) => (
                   <FacilityCardSkeleton key={i} />
