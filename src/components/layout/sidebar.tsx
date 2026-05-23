@@ -269,7 +269,7 @@ export function Sidebar() {
 
       {/* Mobile Sidebar */}
       <Sheet open={isMobileOpen} onOpenChange={closeMobile}>
-        <SheetContent side="left" className="w-64 p-0">
+        <SheetContent side="left" className="w-64 p-0 [&>button]:hidden">
           <SheetHeader className="sr-only">
             <SheetTitle>Navigation Menu</SheetTitle>
           </SheetHeader>

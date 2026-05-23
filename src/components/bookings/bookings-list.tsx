@@ -38,6 +38,7 @@ import {
   SelectValue,
 } from "../ui/select";
 import { logger } from "@/lib/utils/logger";
+import { BookingActionDialog } from "./booking-action-dialog";
 
 export default function BookingsList() {
   const router = useRouter();
@@ -46,6 +47,13 @@ export default function BookingsList() {
   const { facilities } = useFacilities();
   const { bookings, reload, loading } = useBookings();
   const searchRef = useRef<HTMLInputElement>(null);
+
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [actionType, setActionType] = useState<"cancel" | "confirm" | "delete">(
+    "cancel",
+  );
+
+  const [selectedId, setSelectedId] = useState<number | null>(null);
 
   const [filters, setFilters] = useState({
     facilityName: "",
@@ -56,38 +64,6 @@ export default function BookingsList() {
     endDate: "",
     search: "",
   });
-
-  useEffect(() => {
-    if (params) {
-      logger.log("Received params:", params);
-      const status = params.get("status") ?? "";
-      const range = params.get("range") ?? "";
-      const bookerName = params.get("bookerName") ?? "";
-
-      if (range && range === "today") {
-        const today = new Date().toLocaleDateString("en-CA");
-        setFilters((prev) => ({
-          ...prev,
-          startDate: today,
-          endDate: today,
-        }));
-      }
-
-      if (bookerName) {
-        setFilters((prev) => ({
-          ...prev,
-          userName: bookerName,
-        }));
-      }
-
-      if (status) {
-        setFilters((prev) => ({
-          ...prev,
-          status: status,
-        }));
-      }
-    }
-  }, [params]);
 
   const usersMap = useMemo(
     () => Object.fromEntries(users.map((u) => [u.id, u])),
@@ -158,33 +134,93 @@ export default function BookingsList() {
   };
 
   useEffect(() => {
+    if (params) {
+      logger.log("Received params:", params);
+      const status = params.get("status") ?? "";
+      const range = params.get("range") ?? "";
+      const bookerName = params.get("bookerName") ?? "";
+
+      if (range && range === "today") {
+        const today = new Date().toLocaleDateString("en-CA");
+        setFilters((prev) => ({
+          ...prev,
+          startDate: today,
+          endDate: today,
+        }));
+      }
+
+      if (bookerName) {
+        setFilters((prev) => ({
+          ...prev,
+          userName: bookerName,
+        }));
+      }
+
+      if (status) {
+        setFilters((prev) => ({
+          ...prev,
+          status: status,
+        }));
+      }
+    }
+  }, [params]);
+
+  useEffect(() => {
     loadData();
   }, []);
 
-  async function handleCancel(id: number) {
-    if (!confirm("Are you sure you want to cancel this booking?")) return;
-    await cancelBooking(id);
-    // Refresh all data
-
-    reload();
+  function openAction(id: number, type: typeof actionType) {
+    setSelectedId(id);
+    setActionType(type);
+    setDialogOpen(true);
   }
 
-  async function handleConfirm(id: number) {
-    if (!confirm("Are you sure you want to confirm this booking?")) return;
-    await confirmBooking(id);
-    // Refresh all data
+  async function handleAction() {
+    if (!selectedId) return;
 
-    reload();
+    try {
+      if (actionType === "cancel") {
+        await cancelBooking(selectedId);
+      }
+
+      if (actionType === "confirm") {
+        await confirmBooking(selectedId);
+      }
+
+      if (actionType === "delete") {
+        await deleteBooking(selectedId);
+      }
+
+      reload();
+    } finally {
+      setDialogOpen(false);
+    }
   }
 
-  async function handleDelete(id: number) {
-    if (!confirm("Are you sure you want to delete this booking?")) return;
+  // async function handleCancel(id: number) {
+  //   if (!confirm("Are you sure you want to cancel this booking?")) return;
+  //   await cancelBooking(id);
+  //   // Refresh all data
 
-    logger.log("Deleting booking with ID:", id);
-    await deleteBooking(id);
-    // Refresh all data
-    reload();
-  }
+  //   reload();
+  // }
+
+  // async function handleConfirm(id: number) {
+  //   if (!confirm("Are you sure you want to confirm this booking?")) return;
+  //   await confirmBooking(id);
+  //   // Refresh all data
+
+  //   reload();
+  // }
+
+  // async function handleDelete(id: number) {
+  //   if (!confirm("Are you sure you want to delete this booking?")) return;
+
+  //   logger.log("Deleting booking with ID:", id);
+  //   await deleteBooking(id);
+  //   // Refresh all data
+  //   reload();
+  // }
 
   const handleSearchChange = (value: string) => {
     setFilters((prev) => ({ ...prev, search: value }));
@@ -400,7 +436,7 @@ export default function BookingsList() {
               variant="destructive"
               size="sm"
               className="bg-[#ED1C24] cursor-pointer"
-              onClick={() => handleDelete(booking.id)}
+              onClick={() => openAction(booking.id, "delete")}
             >
               Delete
             </Button>
@@ -411,7 +447,7 @@ export default function BookingsList() {
                 className={`text-amber-600 border-amber-300 hover:bg-amber-50 ${
                   booking.status !== "pending" ? "invisible" : ""
                 }`}
-                onClick={() => handleCancel(booking.id)}
+                onClick={() => openAction(booking.id, "cancel")}
               >
                 Cancel
               </Button>
@@ -421,13 +457,19 @@ export default function BookingsList() {
                 className={`bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer ${
                   booking.status !== "pending" ? "invisible" : ""
                 }`}
-                onClick={() => handleConfirm(booking.id)}
+                onClick={() => openAction(booking.id, "confirm")}
               >
                 Confirm
               </Button>
             </>
           </>
         )}
+      />
+      <BookingActionDialog
+        open={dialogOpen}
+        setOpen={setDialogOpen}
+        action={actionType}
+        onConfirm={handleAction}
       />
     </>
   );
