@@ -49,13 +49,13 @@ export interface StatCard {
 }
 
 export interface Activity {
-  id: string;
-  user: string;
-  action: string;
-  time: string;
-  timestamp: Date;
-  href: string;
-  type: "create" | "update" | "delete";
+	id: string;
+	user: string;
+	action: string;
+	time: string;
+	timestamp: Date;
+	href: string;
+	type: "create" | "update" | "delete";
 };
 
 // Navigation types
@@ -132,9 +132,9 @@ export interface Booking {
 }
 
 export interface JoinedBooking extends Booking {
-  userName: string;
-  facilityName: string;
-  phoneNumber: string;
+	userName: string;
+	facilityName: string;
+	phoneNumber: string;
 };
 
 export interface ListParams extends Record<string, string | undefined> {
@@ -155,8 +155,25 @@ export interface PaginatedResponse<T> {
 };
 
 export interface MiniStatProps {
-  label: string;
-  value: number;
-  href?: string;
-  status?: "pending" | "confirmed" | "cancelled" | "users";
+	label: string;
+	value: number;
+	href?: string;
+	status?: "pending" | "confirmed" | "cancelled" | "users";
+};
+
+export interface Slot {
+	startTime: string;
+	endTime: string;
+	isAvailable: boolean;
+};
+
+export interface SlotSelectorProps {
+  slots: Slot[];
+  loading: boolean;
+  bookingDate: string;
+
+  selectedSlots: Slot[];
+  setSelectedSlots: React.Dispatch<
+    React.SetStateAction<Slot[]>
+  >;
 };

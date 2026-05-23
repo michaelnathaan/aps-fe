@@ -83,60 +83,50 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="relative z-10 px-8 md:px-14 py-16 max-w-2xl text-white"
+            className="relative z-10 py-16 text-white"
           >
-            <h1 className="text-4xl md:text-6xl font-bold leading-tight">
-              PERMATA SENAYAN APARTMENT
-              <span className="block text-white/70 mt-2">
-                Reserve. Relax. Repeat.
-              </span>
-            </h1>
+            <div className="mx-10 md:mx-32">
+              <h1 className="text-4xl md:text-6xl font-bold leading-tight">
+                <span className="block uppercase">PERMATA</span>
+                <span className="block uppercase">SENAYAN</span>
+                <span className="block uppercase">Apartment</span>
+                <span className="block text-white/70 mt-2">
+                  Reserve. Relax. Repeat.
+                </span>
+              </h1>
 
-            <p className="mt-6 text-lg text-white/80 leading-relaxed">
-              From gym sessions to meeting rooms and swimming pools — reserve
-              what you need, when you need it. No calls, no delays, fully
-              digital booking.
-            </p>
+              <p className="mt-6 text-lg text-white/80 leading-relaxed">
+                From gym sessions to meeting rooms and swimming pools — reserve
+                what you need, when you need it. No calls, no delays, fully
+                digital booking.
+              </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button
-                className="rounded-sm px-6 cursor-pointer"
-                onClick={() => {
-                  document
-                    .getElementById("facilities")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                }}
-              >
-                View Facilities
-              </Button>
-
-              {/* <Button
-                variant="outline"
-                className="rounded-2xl px-6 cursor-pointer border-white/30 bg-white/10 text-white hover:bg-white hover:text-black"
-                onClick={() => {
-                  if (authenticated) {
-                    router.push("/bookings");
-                  } else {
-                    router.push("/login");
-                  }
-                }}
-              >
-                View Bookings
-              </Button> */}
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button
+                  className="rounded-sm px-6 cursor-pointer"
+                  onClick={() => {
+                    document
+                      .getElementById("facilities")
+                      ?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                >
+                  View Facilities
+                </Button>
+              </div>
             </div>
           </motion.div>
         </div>
       </section>
 
       <section className="w-full py-10">
-        <div className="max-w-5xl mx-auto px-6">
+        <div className="mx-10 md:mx-32">
           {/* LOKASI TITLE */}
           {/* <h1 className="text-3xl md:text-4xl font-medium tracking-tight text-center mb-3 pb-10 uppercase">
             Location
           </h1> */}
 
           <div className="grid md:grid-cols-2 gap-6 items-stretch">
-            <div className="p-8 flex flex-col justify-center">
+            <div className="flex flex-col justify-center">
               <div>
                 <h2 className="text-3xl font-bold leading-tight">
                   Strategically Located in Central Jakarta
@@ -202,7 +192,7 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <div className="relative rounded-xl overflow-hidden shadow-sm min-h-[380px] group">
+            <div className="relative rounded-xl overflow-hidden shadow-sm min-h-[380px] group flex-1">
               <img
                 src="assets/g-maps.png"
                 alt="Permata Senayan Apartment Location"
@@ -242,31 +232,33 @@ export default function LandingPage() {
         id="facilities"
         className="w-full py-10 bg-muted/30 border-y scroll-mt-15"
       >
-        {/* HEADER */}
-        <div className="max-w-6xl mx-auto px-6 text-center">
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
-            Facilities
-          </h1>
+        <div className="">
+          {/* HEADER */}
+          <div className="mx-10 md:mx-32 text-center">
+            <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
+              Facilities
+            </h1>
 
-          <p className="mt-4 text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Enjoy access to gyms, swimming pools, meeting rooms, and other
-            shared facilities, all conveniently reservable through our digital
-            booking system.
-          </p>
-        </div>
+            <p className="mt-4 text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              Enjoy access to gyms, swimming pools, meeting rooms, and other
+              shared facilities, all conveniently reservable through our digital
+              booking system.
+            </p>
+          </div>
 
-        {/* GRID */}
-        <div className="max-w-6xl mx-auto px-6 mt-12 flex md:grid md:grid-cols-2 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pr-6 no-scrollbar">
-          {loading
-            ? Array.from({ length: 6 }).map((_, i) => (
-                <FacilityCardSkeleton key={i} />
-              ))
-            : facilities.map((f) => <FacilityCard key={f.id} facility={f} />)}
+          {/* GRID */}
+          <div className="max-w-6xl mx-auto md:mx-32 mt-12 flex md:grid md:grid-cols-2 gap-4 md:gap-6 overflow-x-auto md:overflow-visible no-scrollbar pl-4 pr-4 md:px-0">
+            {loading
+              ? Array.from({ length: 6 }).map((_, i) => (
+                  <FacilityCardSkeleton key={i} />
+                ))
+              : facilities.map((f) => <FacilityCard key={f.id} facility={f} />)}
+          </div>
         </div>
       </section>
 
       <section className="w-full py-10 bg-black text-white">
-        <div className="max-w-4xl mx-auto px-6 text-center">
+        <div className="mx-10 md:mx-32 text-center flex flex-col items-center">
           {/* TITLE */}
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
             Contact Us

@@ -1,6 +1,6 @@
 "use client";
 
-import { LogOut, Menu, User } from "lucide-react";
+import { Globe, LayoutDashboard, LogOut, Menu, User } from "lucide-react";
 
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -96,7 +96,7 @@ export function Header() {
 
             <DropdownMenuContent align="end" className="w-64 p-0">
               <div className="p-4">
-                <div className="flex items-start gap-3">
+                <div className="flex items-center gap-3">
                   {/* Avatar */}
                   <Avatar className="h-10 w-10">
                     {/* <AvatarImage src={profile?.avatarUrl} /> */}
@@ -118,9 +118,7 @@ export function Header() {
 
                       <button
                         onClick={() =>
-                          router.push(
-                            `/dashboard/users/${profile?.userId}/edit`,
-                          )
+                          router.push(`/dashboard/users/${profile?.id}/edit`)
                         }
                         className="text-xs text-primary hover:underline"
                       >
@@ -137,6 +135,16 @@ export function Header() {
                     </p>
                   </div>
                 </div>
+              </div>
+
+              <div className="border-t p-2">
+                <DropdownMenuItem
+                  onClick={() => router.push("/")}
+                  className="cursor-pointer"
+                >
+                  <Globe className="mr-2 h-4 w-4" />
+                  Main Site
+                </DropdownMenuItem>
               </div>
 
               <div className="border-t p-2">

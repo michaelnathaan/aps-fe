@@ -34,8 +34,9 @@ export function formatPrice(price: number): string {
     }).format(price);
 }
 
-export function formatTime(time: string): string {
-    return time.slice(0, 5);
+export function formatTime(time?: string | null): string {
+  if (!time) return "-";
+  return time.slice(0, 5);
 }
 
 export function formatDateInput(
